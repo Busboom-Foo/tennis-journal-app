@@ -1,0 +1,40 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+---
+<Wireframe title="Quick Capture — Log a Match">
+  <p><strong>Purpose:</strong> Record a just-finished match in seconds, without asking the player to write anything.</p>
+  <p><strong>Who lands here:</strong> Player tapping "Log a match" from Home, typically right after a match ends.</p>
+
+  <wired-card elevation="2" style="padding: 1.5rem; margin: 1rem 0;">
+    <p><strong>Opponent</strong></p>
+    <wired-input placeholder="Type or pick a recent name"></wired-input>
+
+    <p style="margin-top: 1rem;"><strong>Score</strong></p>
+    <wired-input placeholder="6-4, 3-6, 6-2"></wired-input>
+
+    <p style="margin-top: 1rem;"><strong>Quick tags</strong> (pick 1–2)</p>
+    <span class="tag">win</span><span class="tag">loss</span><span class="tag">pusher</span><span class="tag">big serve</span><span class="tag">baseliner</span>
+
+    <p style="margin-top: 1rem;"><strong>Voice note (optional)</strong></p>
+    <wired-button>🎤 Hold to record</wired-button>
+    <p style="font-size: 0.85rem; opacity: 0.7;">"I kept overhitting against the moonballs." — attaches to this entry, no typing required.</p>
+  </wired-card>
+
+  <div class="actions">
+    <a href="/home"><wired-button elevation="2">Save</wired-button></a>
+  </div>
+
+  <wired-card elevation="1" style="padding: 1rem; margin-top: 1.5rem; border-color: #a33;">
+    <p style="font-size: 0.85rem;"><em>Save-failed state (e.g. offline):</em> "Couldn't save — check your connection. Your entry is kept here, nothing is lost." with a Retry button. The entry stays queued on this screen until it saves.</p>
+  </wired-card>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Enter score / pick tags → stays on screen, no navigation</li>
+      <li>Hold to record → attaches note to this entry, stays on screen</li>
+      <li>Save → Home / Dashboard, with a brief confirmation that the match was logged</li>
+      <li>Save fails → save-failed state on this screen; Retry keeps the entry queued</li>
+    </ul>
+  </div>
+</Wireframe>

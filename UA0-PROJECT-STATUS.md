@@ -18,7 +18,7 @@ Stage 2 — Analysis
 
 ## Current pass or activity
 
-Stage 3 — Specification: screen inventory, screen descriptions, and requirements block all drafted in `ua6-specification.md` (fast single-pass draft for a compressed student-demo timeline, not the full screen-by-screen coaching walkthrough — treat as first draft pending wireframe pressure-testing). **Resume at: Stage 3 — Wireframes (build from the 8 screens in ua6-specification.md, starting with Home / Dashboard and Quick Capture — the two screens Scenario 1.1 depends on).**
+Stage 3 — COMPLETE for this fast pass: `ua6-specification.md` has all 8 screens described, and `wireframes/` has a wireframe page for each (wired-elements, Astro). All three Stage 2 scenarios (1.1, 2.1, 3.1) walked through the wireframes and pass — see "Scenario walkthroughs" in `ua6-specification.md`. **This was a compressed single-pass build for a student demo, not the full screen-by-screen coaching + iteration cycle** — real review with the student (does each wireframe look like what they meant?) has not happened yet and should happen before treating Stage 3 as truly done. **Resume at: show the wireframes to the student (`npm install && npm run dev` in `wireframes/`), get "yeah, that's what I meant" on each screen, then hand back to the orchestrator for the Stage 3 → Done transition.**
 
 ## Positioning statement status
 
@@ -48,6 +48,7 @@ A running list. Each entry is a single line: what was completed, and the date.
 - 2026-06-15 Stage 2 §2 — Stakeholders & users done (parents = key stakeholder + adoption lever; app decided private/personal; COPPA handled via parent involvement)
 - 2026-06-15 Stage 2 §3 — JTBD & scenarios done (3 jobs: effortless capture, opponent recall, practice tips; each with a scenario + failure branch; positioning statement revisited and held)
 - 2026-07-06 Stage 3 — Specification drafted (8-screen inventory + descriptions + requirements in ua6-specification.md; fast single-pass draft for demo timeline, not yet pressure-tested against wireframes)
+- 2026-07-06 Stage 3 — Wireframes built for all 8 screens (wireframes/, Astro + wired-elements); Scenarios 1.1, 2.1, 3.1 walked through and pass (3.1 conditionally — AI tip-quality risk carried forward, not resolvable by a wireframe)
 
 ## Known gaps
 

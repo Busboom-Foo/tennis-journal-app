@@ -1,0 +1,36 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+---
+<Wireframe title="Match Detail">
+  <p><strong>Purpose:</strong> Let the player add a fuller note once calmer, or fix a quick-capture entry.</p>
+  <p><strong>Who lands here:</strong> Player opening a recent match from Home, typically later the same day.</p>
+
+  <wired-card elevation="2" style="padding: 1.5rem; margin: 1rem 0;">
+    <p><strong>M. Chen</strong> — 2-6, 4-6 <span style="opacity:0.6">(Jun 27)</span></p>
+    <p><span class="tag">loss</span><span class="tag">pusher</span></p>
+    <p style="font-style: italic;">"I kept overhitting against the moonballs." <span style="opacity:0.6">(from voice note)</span></p>
+
+    <p style="margin-top: 1rem;"><strong>Add more detail</strong></p>
+    <wired-textarea placeholder="Optional — add a fuller note now that you're calmer"></wired-textarea>
+
+    <p style="margin-top: 1rem;"><strong>Edit tags</strong></p>
+    <span class="tag">loss</span><span class="tag">pusher</span><span class="tag">+ add tag</span>
+  </wired-card>
+
+  <div class="actions">
+    <a href="/match-detail"><wired-button elevation="2">Save changes</wired-button></a>
+    <a href="/home"><wired-button>Delete match</wired-button></a>
+  </div>
+
+  <wired-card elevation="1" style="padding: 1rem; margin-top: 1.5rem;">
+    <p style="font-size: 0.85rem;"><em>Delete confirmation state:</em> "Delete this match? This can't be undone." → Confirm returns to Home / Dashboard; Cancel stays here.</p>
+  </wired-card>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Add/edit text note, edit tags → saves in place, stays on screen</li>
+      <li>Delete the match → confirmation, then Home / Dashboard</li>
+    </ul>
+  </div>
+</Wireframe>

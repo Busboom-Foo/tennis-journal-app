@@ -1,0 +1,42 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+
+const history = [
+  { score: '2-6, 4-6', date: 'Jun 27', tags: ['loss', 'pusher'], note: 'Kept overhitting against the moonballs.' },
+];
+---
+<Wireframe title="Opponent Profile — M. Chen">
+  <p><strong>Purpose:</strong> Show everything captured about one opponent, plus an AI tip, so the player walks on with a plan.</p>
+  <p><strong>Who lands here:</strong> Player arriving from Opponent Search, or from a recent match in Match Detail.</p>
+
+  <wired-card elevation="2" style="padding: 1rem 1.5rem; margin: 1rem 0;">
+    <p><strong>Head-to-head: 0–1</strong> (0 wins, 1 loss)</p>
+  </wired-card>
+
+  <h3>Past matches</h3>
+  <wired-card elevation="1" style="padding: 0.5rem 1rem;">
+    {history.map((h) => (
+      <div class="row">
+        <a href="/match-detail">
+          {h.score} <span style="opacity:0.6">({h.date})</span>
+          <div>{h.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          <div style="font-style: italic;">"{h.note}"</div>
+        </a>
+      </div>
+    ))}
+  </wired-card>
+
+  <h3>AI tip — how to beat them</h3>
+  <wired-card elevation="1" style="padding: 1rem;">
+    <p>"M. Chen is a pusher — patient rally style, few unforced errors. Last time you overhit trying to end points early. Try building the point with margin and waiting for a short ball instead of forcing winners."</p>
+    <a href="/opponent-profile"><wired-button>Not quite — this isn't right</wired-button></a>
+  </wired-card>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Review past matches (row) → Match Detail</li>
+      <li>Mark tip unhelpful ("not quite") → state change on this screen (tip flagged, replaced or removed)</li>
+    </ul>
+  </div>
+</Wireframe>

@@ -1,0 +1,35 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+
+// The index page is the screen inventory — a list of every wireframe in this
+// project. Mirrors the screen inventory table in ua6-specification.md.
+
+const screens = [
+  { name: 'Account Setup', href: '/account-setup', purpose: 'Create a private account; parent consent if under 13.' },
+  { name: 'Home / Dashboard', href: '/home', purpose: 'Recent matches + one tap into capture or recall.' },
+  { name: 'Quick Capture', href: '/quick-capture', purpose: 'Log a just-finished match in seconds.' },
+  { name: 'Match Detail', href: '/match-detail', purpose: 'Add a fuller note later, or edit an entry.' },
+  { name: 'Opponent Search', href: '/opponent-search', purpose: 'Find a previously-logged opponent by name.' },
+  { name: 'Opponent Profile', href: '/opponent-profile', purpose: 'Head-to-head history + AI tip for a rematch.' },
+  { name: 'Practice / Insights', href: '/practice-insights', purpose: 'Automatic recurring-weakness nudge + drill.' },
+  { name: 'Settings', href: '/settings', purpose: 'Account, parent link, privacy.' },
+];
+---
+<Wireframe title="Screen Inventory — MatchMind">
+  <p>Wireframe project for MatchMind (UA Framework, Stage 3). Each screen below links to a wireframe page. Click into one to walk a scenario through it.</p>
+
+  <ul>
+    {screens.map((s) => (
+      <li>
+        <a href={s.href}><strong>{s.name}</strong></a> — {s.purpose}
+      </li>
+    ))}
+  </ul>
+
+  <div class="scenario-note">
+    <p><strong>How to walk a scenario:</strong> open <code>ua5-stage-2-analysis.md</code>, pick a scenario, click into the starting screen above, then click the next link the way the user would.</p>
+    <p><strong>Scenario 1.1</strong> (logging a tough loss in the car) starts at Home → Quick Capture → (later) Match Detail.<br/>
+    <strong>Scenario 2.1</strong> (drawing a familiar name) starts at Home → Opponent Search → Opponent Profile.<br/>
+    <strong>Scenario 3.1</strong> (automatic practice nudge) starts at Home → Practice / Insights.</p>
+  </div>
+</Wireframe>

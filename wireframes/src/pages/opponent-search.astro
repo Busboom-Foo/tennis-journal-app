@@ -1,0 +1,35 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+
+const matches = [
+  { name: 'M. Chen', note: '3 matches logged' },
+  { name: 'M. Cheng', note: '1 match logged (close name — is this the same player?)' },
+];
+---
+<Wireframe title="Opponent Search">
+  <p><strong>Purpose:</strong> Find a previously-logged opponent by name, even when the name is misspelled or slightly different from before.</p>
+  <p><strong>Who lands here:</strong> Player tapping "Search for an opponent" from Home, typically after seeing a name in a tournament draw.</p>
+
+  <wired-input placeholder="Search a name…" style="width: 100%;"></wired-input>
+
+  <wired-card elevation="1" style="padding: 0.5rem 1rem; margin-top: 1rem;">
+    {matches.map((m) => (
+      <div class="row">
+        <a href="/opponent-profile"><strong>{m.name}</strong> — {m.note}</a>
+      </div>
+    ))}
+  </wired-card>
+
+  <wired-card elevation="1" style="padding: 1rem; margin-top: 1.5rem;">
+    <p style="font-size: 0.85rem;"><em>No-results state:</em> "No close matches for '[name]'." with the closest suggestions still shown if any exist, plus:</p>
+    <a href="/opponent-profile"><wired-button>Start a new opponent entry</wired-button></a>
+  </wired-card>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Select a matching opponent → Opponent Profile</li>
+      <li>Start a new opponent entry → Opponent Profile (new, empty history)</li>
+    </ul>
+  </div>
+</Wireframe>

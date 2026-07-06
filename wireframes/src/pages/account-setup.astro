@@ -1,0 +1,33 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+---
+<Wireframe title="Account Setup">
+  <p><strong>Purpose:</strong> Create a private, single-player account, with a parent-consent step when the player is under 13.</p>
+  <p><strong>Who lands here:</strong> A new player opening the app for the first time.</p>
+
+  <wired-card elevation="2" style="padding: 1.5rem; margin: 1rem 0;">
+    <p><wired-input placeholder="Your name"></wired-input></p>
+    <p><wired-input placeholder="Age"></wired-input></p>
+    <p style="font-size: 0.85rem; opacity: 0.7;">Your matches and notes are private to this account — never shared or public.</p>
+
+    <div id="consent-step" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--ink);">
+      <p><em>Shown only if age is under 13:</em></p>
+      <p><wired-input placeholder="Parent email"></wired-input></p>
+      <a href="/home"><wired-button>Send consent request</wired-button></a>
+      <p style="font-size: 0.85rem; opacity: 0.7;">Account stays inactive for logging matches until a parent confirms.</p>
+    </div>
+  </wired-card>
+
+  <div class="actions">
+    <a href="/home"><wired-button elevation="2">Finish setup (13+)</wired-button></a>
+  </div>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Enter name/age → stays on screen; reveals consent step if under 13</li>
+      <li>Send consent request → confirmation state (waiting on parent); account inactive for capture until confirmed</li>
+      <li>Finish setup → Home / Dashboard (empty state, no matches yet)</li>
+    </ul>
+  </div>
+</Wireframe>

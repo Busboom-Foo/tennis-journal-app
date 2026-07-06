@@ -1,0 +1,31 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+---
+<Wireframe title="Practice / Insights">
+  <p><strong>Purpose:</strong> Automatically surface a recurring weakness across recent matches and a drill to fix it, without the player having to ask.</p>
+  <p><strong>Who lands here:</strong> Player tapping the practice nudge card on Home; this screen only shows content once enough recent matches exist to spot a pattern.</p>
+
+  <wired-card elevation="2" style="padding: 1rem 1.5rem; margin: 1rem 0;">
+    <p><strong>Your backhand got attacked in 3 of your last 5 matches.</strong></p>
+    <p>Drill: cross-court backhand rally, 10 minutes, focus on depth over pace.</p>
+  </wired-card>
+
+  <div class="actions">
+    <a href="/practice-insights"><wired-button>Not quite — pick the real issue</wired-button></a>
+  </div>
+
+  <wired-card elevation="1" style="padding: 1rem; margin-top: 1.5rem;">
+    <p style="font-size: 0.85rem;"><em>Correction state (after tapping "not quite"):</em> a short list — Footwork / Movement, Serve, Net play, Mental — the player picks one, which updates this insight and feeds future suggestions.</p>
+  </wired-card>
+
+  <wired-card elevation="1" style="padding: 1rem; margin-top: 1rem;">
+    <p style="font-size: 0.85rem;"><em>Empty state (not enough history yet):</em> "Insights show up after a few more logged matches. Keep capturing — 2 more to go."</p>
+  </wired-card>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Correct the insight → state change on this screen (insight updates), feeds future suggestions</li>
+    </ul>
+  </div>
+</Wireframe>

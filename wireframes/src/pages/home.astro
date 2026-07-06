@@ -1,0 +1,49 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+
+const recentMatches = [
+  { opponent: 'J. Alvarez', score: '6-4, 3-6, 6-2', date: 'Jul 2', tags: ['win', 'baseliner'] },
+  { opponent: 'M. Chen', score: '2-6, 4-6', date: 'Jun 27', tags: ['loss', 'pusher'] },
+  { opponent: 'D. Park', score: '6-3, 6-1', date: 'Jun 20', tags: ['win', 'big serve'] },
+];
+---
+<Wireframe title="Home / Dashboard">
+  <p><strong>Purpose:</strong> One screen that shows what's recent and gets the player into capture or recall in a single tap.</p>
+  <p><strong>Who lands here:</strong> Returning player opening the app; also lands here right after Account Setup or after saving a match in Quick Capture.</p>
+
+  <div class="actions">
+    <a href="/quick-capture"><wired-button elevation="2">Log a match</wired-button></a>
+    <a href="/opponent-search"><wired-button elevation="2">Search for an opponent</wired-button></a>
+  </div>
+
+  <wired-card elevation="1" style="padding: 1rem; margin: 1.5rem 0;">
+    <p><strong>Backhand got attacked in 3 of your last 5 matches.</strong> Tap for a drill.</p>
+    <a href="/practice-insights"><wired-button>Open practice nudge</wired-button></a>
+  </wired-card>
+
+  <h3>Recent matches</h3>
+  <wired-card elevation="1" style="padding: 0.5rem 1rem;">
+    {recentMatches.map((m) => (
+      <div class="row">
+        <a href="/match-detail">
+          <strong>{m.opponent}</strong> — {m.score} <span style="opacity:0.6">({m.date})</span>
+          <div>{m.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </a>
+      </div>
+    ))}
+  </wired-card>
+
+  <p style="margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.7;">
+    <em>Empty state (no matches yet):</em> the recent-matches card and practice nudge are replaced with a single prompt — "No matches yet. Log your first one." — pointing at the "Log a match" button above.
+  </p>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Log a match → Quick Capture</li>
+      <li>Search for an opponent → Opponent Search</li>
+      <li>Open a recent match (row) → Match Detail</li>
+      <li>Open practice nudge card → Practice / Insights</li>
+    </ul>
+  </div>
+</Wireframe>

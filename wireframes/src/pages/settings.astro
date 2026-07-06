@@ -1,0 +1,36 @@
+---
+import Wireframe from '../layouts/Wireframe.astro';
+---
+<Wireframe title="Settings">
+  <p><strong>Purpose:</strong> Manage account, parent link, and privacy — the handful of things not tied to a single scenario.</p>
+  <p><strong>Who lands here:</strong> Player (or parent, on a shared device) navigating from a menu/icon, typically not on a hot path from a scenario.</p>
+
+  <wired-card elevation="2" style="padding: 1.5rem; margin: 1rem 0;">
+    <p><strong>Account</strong></p>
+    <wired-input placeholder="Name" value="Joshua"></wired-input>
+    <wired-input placeholder="Age" value="15"></wired-input>
+
+    <p style="margin-top: 1rem;"><strong>Parent link</strong></p>
+    <p>Not required at 15+. <a href="/account-setup"><wired-button>Manage parent link</wired-button></a></p>
+
+    <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">Your data is private to this account — never shared or made public.</p>
+  </wired-card>
+
+  <div class="actions">
+    <a href="/settings"><wired-button elevation="2">Save changes</wired-button></a>
+    <a href="/settings"><wired-button>Delete account</wired-button></a>
+  </div>
+
+  <wired-card elevation="1" style="padding: 1rem; margin-top: 1.5rem;">
+    <p style="font-size: 0.85rem;"><em>Delete confirmation state:</em> "This deletes all match history. This can't be undone." → Confirm signs the player out.</p>
+  </wired-card>
+
+  <div class="scenario-note">
+    <p><strong>Where each action goes:</strong></p>
+    <ul>
+      <li>Edit account details → saves in place, stays on screen</li>
+      <li>Manage parent link → consent step (same pattern as Account Setup)</li>
+      <li>Delete account → confirmation, then signed out</li>
+    </ul>
+  </div>
+</Wireframe>

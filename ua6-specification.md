@@ -172,3 +172,13 @@ Empty and error states are handled as states within the relevant screen (noted i
 - Whether AI tips land for less-experienced players is still untested (carried over from Stage 2).
 - How much history is "enough" before Practice/Insights shows a pattern is undefined — needs a number once real usage data exists.
 - Whether Settings needs a parent-facing view at all, or whether the consent step is the full extent of parent involvement, is undecided.
+
+---
+
+## Scenario walkthroughs
+
+Walked against the wireframes in `wireframes/src/pages/`. Fast pass for a compressed demo timeline — real walkthroughs with the student watching would likely surface more gaps than this did.
+
+- **Scenario 1.1 (logging a tough loss in the car):** Home → Quick Capture (score + tag, no required typing, optional voice note) → Save → Home → later, Match Detail to add a fuller note. **Passes.** Delivers the key benefit ("captures your matches in seconds... without the chore").
+- **Scenario 2.1 (drawing a familiar name in the bracket):** Home → Opponent Search (name search surfaces a close-name match, e.g. "M. Cheng" vs. "M. Chen") → Opponent Profile (thin history + AI tip forms a simple plan). **Passes.** Also confirms recall depends on Scenario 1.1's capture being easy, as the positioning statement implies.
+- **Scenario 3.1 (automatic practice nudge):** Home (practice nudge card, once enough history exists) → Practice / Insights (pattern + drill; "not quite" lets the player correct it). **Passes, conditionally** — same honest caveat as Stage 2: this only delivers the bonus if tip quality is trustworthy, which is unproven. The wireframe's correction path exists but the AI-quality risk itself isn't something a wireframe can resolve.
