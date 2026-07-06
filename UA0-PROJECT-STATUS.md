@@ -18,7 +18,7 @@ Stage 2 — Analysis
 
 ## Current pass or activity
 
-Stage 2 — Analysis COMPLETE (all 3 sections done; positioning statement revisited and held). Paused here. **Resume at: Stage 3 — Specification and Wireframes (start with the screen inventory).**
+Stage 3 — Specification: screen inventory, screen descriptions, and requirements block all drafted in `ua6-specification.md` (fast single-pass draft for a compressed student-demo timeline, not the full screen-by-screen coaching walkthrough — treat as first draft pending wireframe pressure-testing). **Resume at: Stage 3 — Wireframes (build from the 8 screens in ua6-specification.md, starting with Home / Dashboard and Quick Capture — the two screens Scenario 1.1 depends on).**
 
 ## Positioning statement status
 
@@ -47,6 +47,7 @@ A running list. Each entry is a single line: what was completed, and the date.
 - 2026-06-15 Stage 2 §1 — Landscape done (key finding: target players use NO apps; real competition is paper journal + memory)
 - 2026-06-15 Stage 2 §2 — Stakeholders & users done (parents = key stakeholder + adoption lever; app decided private/personal; COPPA handled via parent involvement)
 - 2026-06-15 Stage 2 §3 — JTBD & scenarios done (3 jobs: effortless capture, opponent recall, practice tips; each with a scenario + failure branch; positioning statement revisited and held)
+- 2026-07-06 Stage 3 — Specification drafted (8-screen inventory + descriptions + requirements in ua6-specification.md; fast single-pass draft for demo timeline, not yet pressure-tested against wireframes)
 
 ## Known gaps
 
