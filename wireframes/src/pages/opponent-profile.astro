@@ -17,7 +17,7 @@ const history = [
   <wired-card elevation="1" style="padding: 0.5rem 1rem;">
     {history.map((h) => (
       <div class="row">
-        <a href="/match-detail">
+        <a href="match-detail">
           {h.score} <span style="opacity:0.6">({h.date})</span>
           <div>{h.tags.map((t) => <span class="tag">{t}</span>)}</div>
           <div style="font-style: italic;">"{h.note}"</div>
@@ -29,7 +29,7 @@ const history = [
   <h3>AI tip — how to beat them</h3>
   <wired-card elevation="1" style="padding: 1rem;">
     <p>"M. Chen is a pusher — patient rally style, few unforced errors. Last time you overhit trying to end points early. Try building the point with margin and waiting for a short ball instead of forcing winners."</p>
-    <a href="/opponent-profile"><wired-button>Not quite — this isn't right</wired-button></a>
+    <a href="opponent-profile"><wired-button>Not quite — this isn't right</wired-button></a>
   </wired-card>
 
   <div class="scenario-note">

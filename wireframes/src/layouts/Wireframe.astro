@@ -2,11 +2,19 @@
 // Shared layout for every wireframe page.
 // Uses wired-elements (https://wiredjs.com) for the hand-drawn look.
 const { title } = Astro.props;
+
+// The site is served under a base path on GitHub Pages
+// (/tennis-journal-app/). The <base> tag below makes every relative link in
+// the wireframes resolve against it, so pages navigate correctly both locally
+// and once deployed. BASE_URL is normalised to end in a slash so it works as a
+// <base href>.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <base href={base} />
     <title>{title} — Wireframe</title>
     <script type="module" src="https://unpkg.com/wired-elements?module"></script>
     <style>
@@ -88,7 +96,7 @@ const { title } = Astro.props;
         <div class="screen-label">Screen</div>
         <h1>{title}</h1>
       </div>
-      <a href="/">← inventory</a>
+      <a href={base}>← inventory</a>
     </header>
     <main>
       <slot />

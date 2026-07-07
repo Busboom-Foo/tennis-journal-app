@@ -1,0 +1,48 @@
+name: Deploy wireframes to GitHub Pages
+
+# Builds the Astro wireframe site in ./wireframes and publishes it to GitHub Pages.
+# Pages source must be set to "GitHub Actions" (Settings → Pages) — this repo is
+# configured that way via the API, so pushes to main deploy automatically.
+
+on:
+  push:
+    branches: [main]
+    # Only rebuild when the site (or this workflow) changes.
+    paths:
+      - 'wireframes/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+# Permissions required by actions/deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; don't cancel an in-progress publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build Astro site
+        uses: withastro/action@v3
+        with:
+          # The Astro project lives in a subdirectory, not the repo root.
+          path: wireframes
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

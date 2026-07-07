@@ -15,14 +15,14 @@ const matches = [
   <wired-card elevation="1" style="padding: 0.5rem 1rem; margin-top: 1rem;">
     {matches.map((m) => (
       <div class="row">
-        <a href="/opponent-profile"><strong>{m.name}</strong> — {m.note}</a>
+        <a href="opponent-profile"><strong>{m.name}</strong> — {m.note}</a>
       </div>
     ))}
   </wired-card>
 
   <wired-card elevation="1" style="padding: 1rem; margin-top: 1.5rem;">
     <p style="font-size: 0.85rem;"><em>No-results state:</em> "No close matches for '[name]'." with the closest suggestions still shown if any exist, plus:</p>
-    <a href="/opponent-profile"><wired-button>Start a new opponent entry</wired-button></a>
+    <a href="opponent-profile"><wired-button>Start a new opponent entry</wired-button></a>
   </wired-card>
 
   <div class="scenario-note">

@@ -12,20 +12,20 @@ const recentMatches = [
   <p><strong>Who lands here:</strong> Returning player opening the app; also lands here right after Account Setup or after saving a match in Quick Capture.</p>
 
   <div class="actions">
-    <a href="/quick-capture"><wired-button elevation="2">Log a match</wired-button></a>
-    <a href="/opponent-search"><wired-button elevation="2">Search for an opponent</wired-button></a>
+    <a href="quick-capture"><wired-button elevation="2">Log a match</wired-button></a>
+    <a href="opponent-search"><wired-button elevation="2">Search for an opponent</wired-button></a>
   </div>
 
   <wired-card elevation="1" style="padding: 1rem; margin: 1.5rem 0;">
     <p><strong>Backhand got attacked in 3 of your last 5 matches.</strong> Tap for a drill.</p>
-    <a href="/practice-insights"><wired-button>Open practice nudge</wired-button></a>
+    <a href="practice-insights"><wired-button>Open practice nudge</wired-button></a>
   </wired-card>
 
   <h3>Recent matches</h3>
   <wired-card elevation="1" style="padding: 0.5rem 1rem;">
     {recentMatches.map((m) => (
       <div class="row">
-        <a href="/match-detail">
+        <a href="match-detail">
           <strong>{m.opponent}</strong> — {m.score} <span style="opacity:0.6">({m.date})</span>
           <div>{m.tags.map((t) => <span class="tag">{t}</span>)}</div>
         </a>
